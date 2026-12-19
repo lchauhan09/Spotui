@@ -71,8 +71,17 @@ import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.util.concurrent.atomic.AtomicBoolean
 
-private const val USER_AGENT_DESKTOP =
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+/**
+ * Desktop user agent for the login WebView, built from the WebView's real
+ * Chrome version. A hardcoded old version mismatches the actual engine and
+ * Spotify's bot checks reject the login before the password step.
+ */
+private fun desktopUserAgent(defaultUserAgent: String): String {
+    val chromeVersion = Regex("Chrome/([0-9.]+)").find(defaultUserAgent)?.groupValues?.get(1)
+        ?: "131.0.0.0"
+    return "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 " +
+        "(KHTML, like Gecko) Chrome/$chromeVersion Safari/537.36"
+}
 
 private const val SPOTIFY_GREEN = 0xFF1ED760
 
@@ -172,7 +181,7 @@ fun SpotifyLoginScreen(navController: NavController) {
                         @Suppress("DEPRECATION")
                         setSupportMultipleWindows(false)
                         cacheMode = WebSettings.LOAD_DEFAULT
-                        userAgentString = USER_AGENT_DESKTOP
+                        userAgentString = desktopUserAgent(userAgentString)
                     }
 
                     webChromeClient = object : WebChromeClient() {
