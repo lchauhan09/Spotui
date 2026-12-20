@@ -20,10 +20,8 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -99,12 +97,19 @@ fun MainBottomNavigation(navController: NavHostController, bottomBarState: Mutab
                     ) {
                         val navStack by navController.currentBackStackEntryAsState()
                         val currentRoute = navStack?.destination?.route
+                        val backStack by navController.currentBackStack.collectAsState()
 
                         val rootRoutes = listOf(Routes.Home.route, Routes.Search.route, Routes.Library.route)
-                        var currentTab by rememberSaveable { mutableStateOf(Routes.Home.route) }
-                        if (currentRoute in rootRoutes) {
-                            currentTab = currentRoute!!
-                        }
+                        // Derive the selected tab from the back stack itself: the last
+                        // tab root in the stack owns the detail screen on top. Tracking
+                        // it separately desynced when a saved tab stack was restored
+                        // straight onto a detail screen (e.g. Search > Music category):
+                        // the root was never visited, the old tab stayed highlighted,
+                        // and tapping Search just re-restored the same detail screen.
+                        val currentTab = backStack
+                            .mapNotNull { it.destination.route }
+                            .lastOrNull { it in rootRoutes }
+                            ?: Routes.Home.route
 
                         navItems.forEach { item ->
                             NavigationBarItem(
@@ -139,7 +144,13 @@ fun MainBottomNavigation(navController: NavHostController, bottomBarState: Mutab
                                             restoreState = true
                                         }
                                     } else if (currentRoute != item.route) {
-                                        navController.popBackStack(item.route, inclusive = false)
+                                        // Re-tapping the selected tab pops its detail
+                                        // screens back to the tab root.
+                                        if (!navController.popBackStack(item.route, inclusive = false)) {
+                                            navController.navigate(item.route) {
+                                                launchSingleTop = true
+                                            }
+                                        }
                                     } else if (item.route == Routes.Search.route) {
                                         onSearchReselected()
                                     }
