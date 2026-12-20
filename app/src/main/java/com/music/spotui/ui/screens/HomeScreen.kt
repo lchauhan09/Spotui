@@ -92,6 +92,7 @@ import com.music.spotui.ui.components.SongOptionsSheet
 import com.music.spotui.ui.navigation.Routes
 import com.music.spotui.ui.navigation.albumRoute
 import com.music.spotui.ui.navigation.artistRoute
+import com.music.spotui.ui.navigation.navigateSingleTop
 import com.music.spotui.ui.navigation.playlistRoute
 import com.music.spotui.ui.navigation.showRoute
 import com.music.spotui.ui.theme.AppBackground
@@ -221,7 +222,7 @@ fun HomeScreen(navController: NavController){
                                     modifier = Modifier
                                         .clip(RoundedCornerShape(24.dp))
                                         .background(Color(0xFF1ED760))
-                                        .clickable { navController.navigate(Routes.Login.route) }
+                                        .clickable { navController.navigateSingleTop(Routes.Login.route) }
                                         .padding(horizontal = 24.dp, vertical = 12.dp)
                                 ) {
                                     Text(
@@ -238,7 +239,7 @@ fun HomeScreen(navController: NavController){
                                     fontWeight = FontWeight.Medium,
                                     fontSize = 14.sp,
                                     modifier = Modifier
-                                        .clickable { navController.navigate(Routes.Downloads.route) }
+                                        .clickable { navController.navigateSingleTop(Routes.Downloads.route) }
                                         .padding(8.dp)
                                 )
                             }
@@ -252,11 +253,11 @@ fun HomeScreen(navController: NavController){
 
 private fun onHomeItemClick(navController: NavController, item: HomeItem) {
     when (item) {
-        is HomeItem.Album -> navController.navigate(albumRoute(item.name, item.artists.ifBlank { item.subtitle }))
-        is HomeItem.Artist -> navController.navigate(artistRoute(item.name, item.id))
+        is HomeItem.Album -> navController.navigateSingleTop(albumRoute(item.name, item.artists.ifBlank { item.subtitle }))
+        is HomeItem.Artist -> navController.navigateSingleTop(artistRoute(item.name, item.id))
         is HomeItem.Playlist ->
-            if (item.id.isNotBlank()) navController.navigate(playlistRoute(item.id, item.name))
-            else navController.navigate(albumRoute(item.name))
+            if (item.id.isNotBlank()) navController.navigateSingleTop(playlistRoute(item.id, item.name))
+            else navController.navigateSingleTop(albumRoute(item.name))
     }
 }
 
@@ -333,7 +334,7 @@ private fun HomeHeaderRow(
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
-                ) { navController.navigate(Routes.Settings.route) },
+                ) { navController.navigateSingleTop(Routes.Settings.route) },
         ) {
             if (avatarUrl != null) {
                 GlideImage(
@@ -715,7 +716,7 @@ private fun LatestReleaseCard(
                         }
                     }
                     if (!played) {
-                        navController.navigate(albumRoute(album.name, album.artists))
+                        navController.navigateSingleTop(albumRoute(album.name, album.artists))
                     }
                 } finally {
                     isPlayingLoading = false
@@ -731,7 +732,7 @@ private fun LatestReleaseCard(
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 6.dp)
             .clickable {
-                navController.navigate(albumRoute(album.name, album.artists))
+                navController.navigateSingleTop(albumRoute(album.name, album.artists))
             }
     ) {
         Column(
@@ -904,7 +905,7 @@ private fun LatestReleaseCard(
                         .clip(RoundedCornerShape(8.dp))
                         .clickable {
                             showBottomSheet = false
-                            navController.navigate(albumRoute(album.name, album.artists))
+                            navController.navigateSingleTop(albumRoute(album.name, album.artists))
                         }
                         .padding(vertical = 12.dp, horizontal = 8.dp)
                 ) {
@@ -928,7 +929,7 @@ private fun LatestReleaseCard(
                             .clickable {
                                 showBottomSheet = false
                                 if (artistList.size == 1) {
-                                    navController.navigate(artistRoute(artistList[0]))
+                                    navController.navigateSingleTop(artistRoute(artistList[0]))
                                 } else if (artistList.size > 1) {
                                     showArtistSheet = true
                                 }
@@ -1139,7 +1140,7 @@ private fun HomePodcastsFeedContent(
                             modifier = Modifier
                                 .width(140.dp)
                                 .clickable {
-                                    navController.navigate(showRoute(show.id, show.name))
+                                    navController.navigateSingleTop(showRoute(show.id, show.name))
                                 }
                         ) {
                             GlideImage(
@@ -1262,7 +1263,7 @@ private fun HomeAudiobooksFeedContent(
                             modifier = Modifier
                                 .width(140.dp)
                                 .clickable {
-                                    navController.navigate(albumRoute(ab.name, ab.artists))
+                                    navController.navigateSingleTop(albumRoute(ab.name, ab.artists))
                                 }
                         ) {
                             GlideImage(
@@ -1558,7 +1559,7 @@ fun HomePlaylistGrid(navController: NavController, albums: List<AlbumsModel>) {
                             ) {
                                 val albumModel = chunkedAlbums[it][album]
                                 Log.d("check", albumModel.name)
-                                navController.navigate(albumRoute(albumModel.name, albumModel.artists))
+                                navController.navigateSingleTop(albumRoute(albumModel.name, albumModel.artists))
                             }
                     ) {
                         GlideImage(modifier = Modifier
@@ -1608,7 +1609,7 @@ fun HomeAlbums(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null
                     ) {
-                        navController.navigate(albumRoute(reversedAlbum[album].name, reversedAlbum[album].artists))
+                        navController.navigateSingleTop(albumRoute(reversedAlbum[album].name, reversedAlbum[album].artists))
                     }
             ){
                 Column(
@@ -1661,7 +1662,7 @@ fun HomeRecentlyPlayed(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null
                 ) {
-                    navController.navigate(Routes.Player.route)
+                    navController.navigateSingleTop(Routes.Player.route)
                 }
             ){
                 Column(horizontalAlignment = Alignment.Start) {
@@ -1706,7 +1707,7 @@ fun HomeArtists(
                     indication = null
                 ) {
                     Log.d("check", artists[artist].name)
-                    navController.navigate(artistRoute(artists[artist].name, artists[artist].id))
+                    navController.navigateSingleTop(artistRoute(artists[artist].name, artists[artist].id))
                 }
             ){
                 Column(horizontalAlignment = Alignment.Start) {
@@ -1764,7 +1765,7 @@ fun ImageCard(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null
                     ) {
-                       navController.navigate(albumRoute(albums[album].name, albums[album].artists))
+                       navController.navigateSingleTop(albumRoute(albums[album].name, albums[album].artists))
                     }
             ) {
                 Box(

@@ -93,6 +93,7 @@ import com.music.spotui.ui.components.Loader
 import com.music.spotui.ui.components.SavedInSheet
 import com.music.spotui.ui.components.Snackbar
 import com.music.spotui.ui.navigation.artistRoute
+import com.music.spotui.ui.navigation.navigateSingleTop
 import com.music.spotui.ui.theme.AppBackground
 import com.music.spotui.ui.theme.AppPalette
 import com.music.spotui.ui.viewmodel.AlbumViewModel
@@ -352,7 +353,7 @@ fun SumUpAlbumScreen(
                                 indication = null,
                             ) {
                                 if (albumArtistList.size == 1) {
-                                    navController.navigate(artistRoute(albumArtistList[0]))
+                                    navController.navigateSingleTop(artistRoute(albumArtistList[0]))
                                 } else if (albumArtistList.size > 1) {
                                     showArtistSheet = true
                                 }

@@ -86,6 +86,7 @@ import com.music.spotui.ui.components.Loader
 import com.music.spotui.ui.components.Snackbar
 import com.music.spotui.ui.components.SwipeToPlayNextWrapper
 import com.music.spotui.ui.navigation.artistRoute
+import com.music.spotui.ui.navigation.navigateSingleTop
 import com.music.spotui.ui.theme.AppBackground
 import com.music.spotui.data.preferences.PlaylistSortOption
 import com.music.spotui.data.preferences.getPlaylistSortOption
@@ -447,7 +448,7 @@ fun PlaylistScreen(navController: NavController, playlistId: String, playlistNam
                                             indication = null,
                                         ) {
                                             if (playlistArtistList.size == 1) {
-                                                navController.navigate(artistRoute(playlistArtistList[0]))
+                                                navController.navigateSingleTop(artistRoute(playlistArtistList[0]))
                                             } else if (playlistArtistList.size > 1) {
                                                 showArtistSheet = true
                                             }

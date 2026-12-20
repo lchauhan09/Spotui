@@ -1,6 +1,7 @@
 package com.music.spotui.ui.navigation
 
 import androidx.annotation.DrawableRes
+import androidx.navigation.NavController
 import com.music.spotui.R
 
 sealed class Routes(
@@ -56,10 +57,29 @@ fun artistRoute(name: String, id: String = ""): String {
 
 /**
  * Builds an album route, optionally carrying the artist so same-named albums by
- * different artists resolve to the right one. The artist value is URL-encoded.
+ * different artists resolve to the right one. Name and artist are URL-encoded,
+ * so album names containing "/" or "?" cannot break route parsing.
  */
 fun albumRoute(name: String, artist: String = ""): String {
-    val base = "${Routes.Album.route}/$name"
+    val base = "${Routes.Album.route}/${android.net.Uri.encode(name)}"
     return if (artist.isBlank()) base
     else "$base?artist=${android.net.Uri.encode(artist)}"
+}
+
+/**
+ * Navigates without stacking a second copy of the destination already on top,
+ * so a double tap on a playlist, album, artist, settings or the mini-player
+ * does not make Back appear to do nothing once.
+ */
+fun NavController.navigateSingleTop(route: String) {
+    navigate(route) { launchSingleTop = true }
+}
+
+/**
+ * Leaves the player before opening a detail screen, so Back from the artist
+ * or album returns to the screen underneath instead of the full player.
+ */
+fun NavController.navigateFromPlayer(route: String) {
+    popBackStack(Routes.Player.route, inclusive = true)
+    navigateSingleTop(route)
 }

@@ -75,6 +75,7 @@ import com.music.spotui.ui.components.SwipeToPlayNextWrapper
 import com.music.spotui.ui.navigation.albumRoute
 import com.music.spotui.ui.navigation.artistRoute
 import com.music.spotui.ui.navigation.categoryRoute
+import com.music.spotui.ui.navigation.navigateSingleTop
 import com.music.spotui.ui.navigation.showRoute
 import com.music.spotui.ui.theme.AppBackground
 import com.music.spotui.ui.components.AppSearchBar
@@ -277,21 +278,21 @@ fun SumUpSearchScreen(
                                         SongPlayer.playSong(song.url, context, "song/${song.id}")
                                     }
 
-                                    "artist" -> navController.navigate(
+                                    "artist" -> navController.navigateSingleTop(
                                         artistRoute(
                                             item.name,
                                             item.key.takeIf { it != item.name }.orEmpty()
                                         )
                                     )
 
-                                    "album" -> navController.navigate(
+                                    "album" -> navController.navigateSingleTop(
                                         albumRoute(
                                             item.name,
                                             item.singer
                                         )
                                     )
 
-                                    "show" -> navController.navigate(showRoute(item.key, item.name))
+                                    "show" -> navController.navigateSingleTop(showRoute(item.key, item.name))
                                 }
                             },
                             onRemove = {
@@ -321,7 +322,7 @@ fun SumUpSearchScreen(
                         // Real Spotify opens a genre *catalogue* (a page of curated
                         // playlists) rather than running a keyword song search.
                         BrowseAllSection { genre, title ->
-                            navController.navigate(categoryRoute(genre, title))
+                            navController.navigateSingleTop(categoryRoute(genre, title))
                         }
                     }
                 }
@@ -349,7 +350,7 @@ fun SumUpSearchScreen(
                                     image = row.artist.coverUri,
                                 )
                             )
-                            navController.navigate(artistRoute(row.artist.name, row.artist.id))
+                            navController.navigateSingleTop(artistRoute(row.artist.name, row.artist.id))
                         }
 
                         is SearchRow.Album -> SearchAlbumRow(row.album) {
@@ -362,7 +363,7 @@ fun SumUpSearchScreen(
                                     image = row.album.coverUri,
                                 )
                             )
-                            navController.navigate(albumRoute(row.album.name, row.album.artists))
+                            navController.navigateSingleTop(albumRoute(row.album.name, row.album.artists))
                         }
                     }
                 }
@@ -381,7 +382,7 @@ fun SumUpSearchScreen(
                                     image = show.coverUri,
                                 )
                             )
-                            navController.navigate(showRoute(show.id, show.name))
+                            navController.navigateSingleTop(showRoute(show.id, show.name))
                         }
                     }
                 }
