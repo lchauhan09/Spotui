@@ -133,6 +133,7 @@ import com.music.spotui.di.SongPlayer
 import com.music.spotui.ui.components.Snackbar
 import com.music.spotui.ui.navigation.Routes
 import com.music.spotui.ui.navigation.albumRoute
+import com.music.spotui.ui.navigation.navigateFromPlayer
 import com.music.spotui.ui.theme.AppBackground
 import com.music.spotui.ui.theme.AppPalette
 import com.music.spotui.ui.viewmodel.PlayerViewModel
@@ -710,7 +711,7 @@ fun PlayerScreen(navController: NavController) {
                                     .map { it.trim() }
                                 if (artists.size == 1) {
                                     val aId = ids.getOrElse(0) { "" }
-                                    navController.navigate(
+                                    navController.navigateFromPlayer(
                                         com.music.spotui.ui.navigation.artistRoute(
                                             artists[0],
                                             aId
@@ -1766,7 +1767,7 @@ fun ArtistsSheet(
                             .weight(1f)
                             .clickable {
                                 onDismiss()
-                                navController.navigate(
+                                navController.navigateFromPlayer(
                                     com.music.spotui.ui.navigation.artistRoute(name, effectiveId)
                                 )
                             },
@@ -2118,7 +2119,7 @@ fun PlayerOptionsSheet(
                     enabled = realAlbum.isNotBlank()
                 ) {
                     onDismiss()
-                    navController.navigate(albumRoute(realAlbum, singer))
+                    navController.navigateFromPlayer(albumRoute(realAlbum, singer))
                 }
                 PlayerMenuRow(
                     icon = Icons.Default.Person,
@@ -2130,7 +2131,7 @@ fun PlayerOptionsSheet(
                         currentSong?.spotifyTrackId.orEmpty(),
                         singer
                     ) { route ->
-                        navController.navigate(route)
+                        navController.navigateFromPlayer(route)
                     }
                 }
                 PlayerMenuRow(

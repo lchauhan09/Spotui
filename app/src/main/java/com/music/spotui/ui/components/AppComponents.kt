@@ -72,6 +72,7 @@ import com.music.spotui.data.preferences.removeLikedSongId
 import com.music.spotui.di.Palette
 import com.music.spotui.di.SongPlayer
 import com.music.spotui.ui.navigation.Routes
+import com.music.spotui.ui.navigation.navigateSingleTop
 import com.music.spotui.ui.theme.AppBackground
 import com.music.spotui.ui.theme.GridBackground
 import com.music.spotui.ui.viewmodel.PlayerViewModel
@@ -168,7 +169,7 @@ fun MiniPlayer(navController: NavHostController) {
                 delay(300L) // update every .00 second
 
                 if (songProgress > 0f && songProgress >= 1f && currentRoute != Routes.Player.route) {
-                    navController.navigate(Routes.Player.route)
+                    navController.navigateSingleTop(Routes.Player.route)
                     miniPlayerViewModel.setPlaying(false)
                 }
         }
@@ -228,7 +229,7 @@ fun MiniPlayer(navController: NavHostController) {
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null
                 ) {
-                    navController.navigate(Routes.Player.route)
+                    navController.navigateSingleTop(Routes.Player.route)
                 }
                 .pointerInput(Unit) {
                     var navigated = false
@@ -353,7 +354,7 @@ fun MiniPlayer(navController: NavHostController) {
                                 val velocityPxPerSec = if (dtMs > 5) dragAmount.y / dtMs * 1000f else 0f
                                 if (swipeOffsetY < -distThresholdY || velocityPxPerSec < -velThresholdY) {
                                     navigated = true
-                                    navController.navigate(Routes.Player.route)
+                                    navController.navigateSingleTop(Routes.Player.route)
                                 }
                             }
                         } else if (currentDirection == 1) {

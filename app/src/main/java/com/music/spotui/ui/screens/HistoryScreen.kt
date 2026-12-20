@@ -80,6 +80,7 @@ import com.music.spotui.data.preferences.setHistorySortOption
 import com.music.spotui.di.SongPlayer
 import com.music.spotui.ui.components.SongOptionsSheet
 import com.music.spotui.ui.navigation.artistRoute
+import com.music.spotui.ui.navigation.navigateSingleTop
 import com.music.spotui.ui.theme.AppBackground
 import com.music.spotui.ui.theme.AppPalette
 import com.music.spotui.ui.viewmodel.PlayerViewModel
@@ -280,7 +281,7 @@ fun HistoryScreen(navController: NavController) {
                                 progress = entry.value.toFloat() / maxArtistPlays,
                                 imageUrl = artistImage,
                             ) {
-                                navController.navigate(artistRoute(entry.key))
+                                navController.navigateSingleTop(artistRoute(entry.key))
                             }
                         }
                     }

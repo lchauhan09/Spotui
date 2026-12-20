@@ -46,6 +46,7 @@ import com.music.spotui.data.api.Response
 import com.music.spotui.data.entity.LibraryEntry
 import com.music.spotui.ui.components.Loader
 import com.music.spotui.ui.components.Snackbar
+import com.music.spotui.ui.navigation.navigateSingleTop
 import com.music.spotui.ui.navigation.playlistRoute
 import com.music.spotui.ui.viewmodel.CategoryViewModel
 
@@ -116,7 +117,7 @@ private fun CategoryGrid(entries: List<LibraryEntry>, navController: NavControll
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
-                    ) { navController.navigate(playlistRoute(entry.spotifyId, entry.name)) }
+                    ) { navController.navigateSingleTop(playlistRoute(entry.spotifyId, entry.name)) }
             ) {
                 GlideImage(
                     modifier = Modifier

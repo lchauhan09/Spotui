@@ -70,6 +70,7 @@ import com.music.spotui.ui.components.SongOptionsSheet
 import com.music.spotui.ui.navigation.Routes
 import com.music.spotui.ui.navigation.albumRoute
 import com.music.spotui.ui.navigation.artistRoute
+import com.music.spotui.ui.navigation.navigateSingleTop
 import com.music.spotui.ui.navigation.playlistRoute
 import com.music.spotui.ui.theme.AppBackground
 import com.music.spotui.ui.theme.AppPalette
@@ -346,13 +347,13 @@ private fun ArtistOverviewContent(
             item { SectionHeader("Popular releases") }
             itemsIndexed(overview.popularReleases.take(4)) { _, album ->
                 ReleaseRow(album) {
-                    navController.navigate(albumRoute(album.name, album.artists.ifBlank { displayName }))
+                    navController.navigateSingleTop(albumRoute(album.name, album.artists.ifBlank { displayName }))
                 }
             }
             if (overview.popularReleases.size > 4) {
                 item {
                     ShowAllButton {
-                        navController.navigate("${Routes.ArtistReleases.route}/$artistName")
+                        navController.navigateSingleTop("${Routes.ArtistReleases.route}/$artistName")
                     }
                 }
             }
@@ -373,7 +374,7 @@ private fun ArtistOverviewContent(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null,
                         ) {
-                            navController.navigate(playlistRoute(playlist.spotifyId, playlist.name))
+                            navController.navigateSingleTop(playlistRoute(playlist.spotifyId, playlist.name))
                         }
                         .padding(12.dp),
                 ) {
@@ -459,7 +460,7 @@ private fun ArtistOverviewContent(
                 ) {
                     items(overview.relatedArtists.size) { i ->
                         RelatedArtistCard(overview.relatedArtists[i]) {
-                            navController.navigate(artistRoute(overview.relatedArtists[i].name, overview.relatedArtists[i].id))
+                            navController.navigateSingleTop(artistRoute(overview.relatedArtists[i].name, overview.relatedArtists[i].id))
                         }
                     }
                 }
@@ -475,7 +476,7 @@ private fun ArtistOverviewContent(
                 ) {
                     items(overview.appearsOn.size) { i ->
                         ReleaseCard(overview.appearsOn[i]) {
-                            navController.navigate(albumRoute(overview.appearsOn[i].name, overview.appearsOn[i].artists))
+                            navController.navigateSingleTop(albumRoute(overview.appearsOn[i].name, overview.appearsOn[i].artists))
                         }
                     }
                 }
@@ -719,7 +720,7 @@ fun ArtistReleasesScreen(navController: NavController, artistName: String) {
         var filter by remember { mutableStateOf("") } // "" | "albums" | "singles" | "featured"
 
         fun openAlbum(album: AlbumsModel) {
-            navController.navigate(albumRoute(album.name, album.artists.ifBlank { artistName }))
+            navController.navigateSingleTop(albumRoute(album.name, album.artists.ifBlank { artistName }))
         }
 
         LazyColumn(

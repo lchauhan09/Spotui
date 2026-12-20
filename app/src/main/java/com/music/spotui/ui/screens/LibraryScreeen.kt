@@ -97,6 +97,7 @@ import com.music.spotui.ui.components.Snackbar
 import com.music.spotui.ui.navigation.Routes
 import com.music.spotui.ui.navigation.albumRoute
 import com.music.spotui.ui.navigation.artistRoute
+import com.music.spotui.ui.navigation.navigateSingleTop
 import com.music.spotui.ui.navigation.playlistRoute
 import com.music.spotui.ui.theme.AppBackground
 import com.music.spotui.ui.viewmodel.LibraryFilterType
@@ -281,7 +282,7 @@ fun LibraryScreen(navController: NavController) {
                             Api.HomeCache.library = null
                             libraryViewModel.load()
                             showCreateDialog = false
-                            navController.navigate(playlistRoute(created.id, created.name))
+                            navController.navigateSingleTop(playlistRoute(created.id, created.name))
                         }
                         .padding(8.dp)
                 )
@@ -383,7 +384,7 @@ fun LibraryScreen(navController: NavController) {
                     .size(34.dp)
                     .clip(CircleShape)
                     .background(Color(0xFF3A3A3A))
-                    .clickable { navController.navigate(Routes.Settings.route) },
+                    .clickable { navController.navigateSingleTop(Routes.Settings.route) },
                 contentAlignment = Alignment.Center
             ) {
                 val avatar = (account as? Response.Success)?.data?.imageUrl.orEmpty()
@@ -714,7 +715,7 @@ fun SumUpLibraryScreen(
                         .clickable(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null
-                        ) { navController.navigate(Routes.History.route) }
+                        ) { navController.navigateSingleTop(Routes.History.route) }
                 ) {
                     Box(
                         contentAlignment = Alignment.Center,
@@ -742,7 +743,7 @@ fun SumUpLibraryScreen(
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null
-                    ) { navController.navigate(Routes.LocalFiles.route) }
+                    ) { navController.navigateSingleTop(Routes.LocalFiles.route) }
             ) {
                 Box(
                     contentAlignment = Alignment.Center,
@@ -864,7 +865,7 @@ fun SumUpLibraryScreen(
                         .clickable(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null
-                        ) { navController.navigate(artistRoute(artist.name, artist.id)) }
+                        ) { navController.navigateSingleTop(artistRoute(artist.name, artist.id)) }
                 ) {
                     GlideImage(
                         modifier = Modifier
@@ -893,10 +894,10 @@ fun SumUpLibraryScreen(
 }
 
 private fun openLibraryEntry(entry: LibraryEntry, navController: NavController) {
-    if (entry.spotifyId == Api.HomeCache.LIKED_SONGS_ID) navController.navigate(Routes.Liked.route)
-    else if (entry.spotifyId == Api.HomeCache.DOWNLOADS_ID) navController.navigate(Routes.Downloads.route)
-    else if (entry.isPlaylist) navController.navigate(playlistRoute(entry.spotifyId, entry.name))
-    else navController.navigate(albumRoute(entry.name, entry.artists))
+    if (entry.spotifyId == Api.HomeCache.LIKED_SONGS_ID) navController.navigateSingleTop(Routes.Liked.route)
+    else if (entry.spotifyId == Api.HomeCache.DOWNLOADS_ID) navController.navigateSingleTop(Routes.Downloads.route)
+    else if (entry.isPlaylist) navController.navigateSingleTop(playlistRoute(entry.spotifyId, entry.name))
+    else navController.navigateSingleTop(albumRoute(entry.name, entry.artists))
 }
 
 /**
@@ -971,7 +972,7 @@ fun LibraryGridScreen(
                     modifier = Modifier.clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null
-                    ) { navController.navigate(Routes.History.route) }
+                    ) { navController.navigateSingleTop(Routes.History.route) }
                 ) {
                     Box(
                         contentAlignment = Alignment.Center,
@@ -1082,7 +1083,7 @@ fun LibraryGridScreen(
                     modifier = Modifier.clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null
-                    ) { navController.navigate(artistRoute(artist.name, artist.id)) }
+                    ) { navController.navigateSingleTop(artistRoute(artist.name, artist.id)) }
                 ) {
                     GlideImage(
                         modifier = Modifier

@@ -62,6 +62,7 @@ import com.music.spotui.data.preferences.removeLikedSongId
 import com.music.spotui.ui.navigation.Routes
 import com.music.spotui.ui.navigation.albumRoute
 import com.music.spotui.ui.navigation.artistRoute
+import com.music.spotui.ui.navigation.navigateSingleTop
 import com.music.spotui.ui.theme.AppPalette
 
 /**
@@ -227,12 +228,12 @@ fun SongOptionsSheet(
                 // Resolve the exact artist (id) from the track so the name can't
                 // fuzzy-match to a different artist.
                 playerViewModel.goToArtist(song.spotifyTrackId, song.singer) { route ->
-                    navController.navigate(route)
+                    navController.navigateSingleTop(route)
                 }
                 onDismiss()
             }
             SongMenuRow(Icons.Default.Add, "Go to album", enabled = song.album.isNotBlank(), trailingArrow = true) {
-                navController.navigate(albumRoute(song.album, song.singer))
+                navController.navigateSingleTop(albumRoute(song.album, song.singer))
                 onDismiss()
             }
             SongMenuRow(Icons.Default.Share, "Share") {
